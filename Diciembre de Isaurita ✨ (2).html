@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!--
+  Diciembre de Isaurita · Diciembre 2026
+  Creado con cariño por Luis Alvarez
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Luis Alvarez">
+<meta name="copyright" content="Luis Alvarez, 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diciembre de Isaurita ✨</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --a:#14103a;--b:#2c1560;--gold:#ffc94a;--pink:#ff4fa3;--cy:#5ee7ff;--text:#fff8ee;--soft:#d9cdf5;--glass:rgba(255,255,255,.1);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--a:#241a63;--b:#5a2a8c}}
+:root[data-theme="light"]{--a:#241a63;--b:#5a2a8c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:#100b30;color:var(--text);font-family:Poppins,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(600px 500px at 8% 0%,rgba(94,231,255,.3),transparent 60%),radial-gradient(700px 600px at 100% 45%,rgba(255,79,163,.35),transparent 60%),radial-gradient(600px 500px at 0% 100%,rgba(255,201,74,.22),transparent 60%),linear-gradient(170deg,var(--a),var(--b));animation:dr 14s ease-in-out infinite alternate;background-size:130% 130%}
+@keyframes dr{to{background-position:100% 100%}}
+#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.nv{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(16,11,48,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.12);scrollbar-width:none}
+.nv button{flex:0 0 auto;font:inherit;font-weight:600;font-size:.85rem;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:var(--glass);color:var(--text);cursor:pointer}
+.nv button.on{background:linear-gradient(135deg,var(--gold),#ff7ab8);color:#2a1050;border-color:transparent}
+.sec{display:none;max-width:440px;margin:0 auto;padding:22px 14px 50px}
+.sec.on{display:block;animation:fi .5s}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}}
+.pill{display:inline-block;padding:6px 16px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.25);color:var(--gold);font-weight:600;font-size:.78rem;letter-spacing:.12em}
+h1{margin:14px 0 0;font-weight:800;font-size:clamp(2.2rem,11vw,3rem);line-height:1.05;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(255,79,163,.4))}
+h2{margin:0 0 4px;font-weight:800;font-size:1.7rem;color:var(--gold)}
+.name{font-family:Pacifico,"Brush Script MT",cursive;font-size:clamp(3.4rem,20vw,5.4rem);line-height:1.1;margin:0 0 8px;color:#fff;text-shadow:0 0 28px rgba(255,79,163,.9),0 0 60px rgba(94,231,255,.5)}
+.sub{color:var(--soft);margin:0 0 16px;font-size:.95rem;line-height:1.5}
+.glass{padding:18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.26);box-shadow:0 0 36px rgba(255,79,163,.25),0 10px 36px rgba(0,0,0,.35);backdrop-filter:blur(8px);margin-bottom:16px}
+.cdw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cdw div{padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.cdw b{display:block;font-size:1.7rem;color:var(--gold);font-weight:800}
+.cdw span{font-size:.7rem;color:var(--soft)}
+.letter{text-align:left;line-height:1.7;font-size:.95rem}
+.letter em{font-family:Pacifico,cursive;font-style:normal;color:var(--gold);font-size:1.4rem;display:block;margin-bottom:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles button{font:inherit;color:var(--text);padding:18px 8px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,rgba(255,79,163,.35),rgba(94,231,255,.25));cursor:pointer;font-weight:600;font-size:.9rem}
+.tiles button i{display:block;font-style:normal;font-size:2rem;margin-bottom:4px}
+button.main{font:inherit;font-weight:800;font-size:1.02rem;padding:13px 32px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--gold),#ff7ab8);color:#2a1050;cursor:pointer;box-shadow:0 6px 24px rgba(255,122,184,.5)}
+.hud{display:flex;gap:8px;margin-bottom:14px;font-weight:600}
+.hud span{flex:1;padding:9px 6px;background:var(--glass);border:1px solid rgba(255,255,255,.2);border-radius:14px}
+.hud b{color:var(--gold);font-size:1.1rem}
+.panel{position:relative;padding:34px 16px 22px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1.5px solid rgba(255,255,255,.28);box-shadow:0 0 40px rgba(255,79,163,.3)}
+.panel::before{content:"";position:absolute;left:18px;right:18px;top:20px;height:6px;border-radius:6px;background:#1a1530}
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px}
+.b{position:relative;aspect-ratio:.82;border:0;padding:0;cursor:pointer;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.75),var(--c) 42%,rgba(0,0,0,.35) 100%);filter:brightness(.5) saturate(.85);transition:filter .12s,transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+.b::before{content:"";position:absolute;left:50%;top:-12px;width:30%;height:16px;transform:translateX(-50%);background:linear-gradient(#6b6580,#2a2540);border-radius:4px 4px 2px 2px}
+.b.on{filter:brightness(1.35) saturate(1.2);transform:scale(1.08);box-shadow:0 0 50px 8px var(--c),0 0 110px 20px var(--c)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.stt{margin:18px 0 4px;min-height:1.6em;font-weight:800;font-size:1.1rem;color:var(--gold)}
+.nt{margin:0 0 14px;min-height:3em;color:var(--soft);font-size:.92rem;line-height:1.5}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.cd{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer}
+.cd i,.cd u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .35s;font-style:normal;text-decoration:none}
+.cd i{background:linear-gradient(135deg,var(--pink),#7b4bff);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cd u{background:#fff;transform:rotateY(180deg)}
+.cd.f i{transform:rotateY(180deg)}
+.cd.f u{transform:rotateY(0)}
+.cd.ok u{background:#fff3c4;box-shadow:0 0 22px var(--gold)}
+#orb{width:200px;height:200px;margin:18px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),#7b4bff 35%,#2a1060 75%,#100b30);box-shadow:0 0 60px rgba(123,75,255,.8),0 0 120px rgba(255,79,163,.5);display:flex;align-items:center;justify-content:center;font-size:4rem}
+#orb.sk{animation:orb .7s}
+@keyframes orb{15%{transform:translate(-14px,6px) rotate(-8deg)}35%{transform:translate(14px,-6px) rotate(8deg)}55%{transform:translate(-10px,4px)}75%{transform:translate(8px,-3px)}}
+#ot{min-height:5em;margin:8px 0 16px;font-size:1.15rem;line-height:1.5;color:var(--gold);font-weight:600;transition:opacity .4s}
+.opt{display:block;width:100%;margin:8px 0;padding:14px;font:inherit;font-weight:600;color:var(--text);border-radius:16px;border:1px solid rgba(255,255,255,.28);background:var(--glass);cursor:pointer;text-align:left}
+.opt:active{background:rgba(255,201,74,.3)}
+.big{font-size:5rem;margin:6px 0}
+.gar{position:relative;display:flex;justify-content:space-around;padding:0 6px;height:56px;pointer-events:none}
+.gar::before{content:"";position:absolute;left:0;right:0;top:4px;height:20px;border-bottom:2px solid #2a2540;border-radius:0 0 50% 50%/0 0 100% 100%}
+.gar span{position:relative;top:16px;width:14px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:tw 1.4s ease-in-out infinite alternate}
+.gar span:nth-child(odd){top:24px}
+@keyframes tw{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+.tree{width:170px;display:block;margin:0 auto 14px;filter:drop-shadow(0 0 24px rgba(61,220,132,.35))}
+.tree .o,.tree .st{animation:tw 1.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.tree .st{filter:drop-shadow(0 0 10px #ffe07a) drop-shadow(0 0 22px #ffc94a)}
+.ft{display:flex;justify-content:center;gap:10px;font-size:2.2rem;padding:8px 0 30px;filter:drop-shadow(0 4px 12px rgba(255,79,163,.4))}
+.ft span{animation:bn 2s ease-in-out infinite alternate}
+.ft span:nth-child(even){animation-delay:.6s}
+@keyframes bn{to{transform:translateY(-8px)}}
+.fl{position:absolute;font-size:1.8rem;animation:bn 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(255,201,74,.6));pointer-events:none}
+#home{position:relative}
+#mb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(16,11,48,.75);backdrop-filter:blur(8px);font-size:1.4rem;cursor:pointer;padding:0;box-shadow:0 0 18px rgba(255,79,163,.4)}
+#mb.on{box-shadow:0 0 24px rgba(255,201,74,.8);animation:bn 1.2s ease-in-out infinite alternate}
+
+body.lo .tree{filter:none}
+body.lo .tree .o{animation:none;fill:#4a4560;opacity:.7;filter:none}
+body.lo .tree .st{animation:none;filter:none;fill:#6a6480}
+body.lo .tree .hl{animation:none;opacity:0}
+
+
+.tree{overflow:visible}
+.tree .o{filter:drop-shadow(0 0 5px rgba(255,255,255,.95))}
+.tree .hl{animation:hp 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes hp{from{opacity:.6;transform:scale(.85)}to{opacity:1;transform:scale(1.3)}}
+.tree .o,.tree .st,.tree .hl{transition:opacity .4s,fill .4s}
+.lt{margin:0 0 16px}
+body::after{content:"";position:fixed;inset:0;z-index:25;pointer-events:none;background:rgba(6,3,24,.45);opacity:0;transition:opacity .6s}
+body.lo::after{opacity:1}
+.bg{transition:filter .6s}
+body.lo .bg{filter:brightness(.45)}
+body.lo .fl{filter:none;opacity:.5}
+body.lo #snow{opacity:.5}
+</style>
+</head>
+<body>
+<div class="bg"></div><canvas id="snow"></canvas>
+<nav class="nv">
+  <button class="on" data-t="home">🏠 Inicio</button>
+  <button data-t="luces">💡 Luces navideñas</button>
+  <button data-t="pares">🃏 Game</button>
+  <button data-t="bola">🔮 Bola mágica</button>
+  <button data-t="quiz">🎅 Test navideño</button>
+</nav>
+
+<section class="sec on" id="home">
+  <span class="fl" style="left:12px;top:22px">⭐</span><span class="fl" style="right:12px;top:22px;animation-delay:.8s">🔔</span><span class="fl" style="left:14px;top:340px;animation-delay:1.2s">🍬</span><span class="fl" style="right:14px;top:370px;animation-delay:.4s">🎁</span>
+  <span class="pill">✦ DICIEMBRE 2026 ✦</span>
+  <h1>Feliz diciembre</h1>
+  <p class="name">Isaurita</p>
+  <svg class="tree" viewBox="0 0 200 232" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc84"/><stop offset="1" stop-color="#0f7a4a"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffc94a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></radialGradient></defs><rect x="90" y="198" width="20" height="28" rx="4" fill="#8a5530"/><polygon points="100,104 26,200 174,200" fill="url(#tg)"/><polygon points="100,64 44,138 156,138" fill="url(#tg)"/><polygon points="100,32 62,92 138,92" fill="url(#tg)"/><circle class="hl" cx="100" cy="26" r="50" fill="url(#sg)"/><polygon class="st" points="100,10 104.1,20.3 115.2,21.1 106.7,28.2 109.4,38.9 100,33 90.6,38.9 93.3,28.2 84.8,21.1 95.9,20.3" fill="#ffd86b"/><circle class="o" cx="90" cy="72" r="5" fill="#ff4fa3"/><circle class="o" cx="114" cy="80" r="5" fill="#5ee7ff" style="animation-delay:.4s"/><circle class="o" cx="72" cy="114" r="6" fill="#ffc94a" style="animation-delay:.8s"/><circle class="o" cx="130" cy="122" r="6" fill="#ff4fa3" style="animation-delay:.2s"/><circle class="o" cx="100" cy="104" r="5" fill="#5ee7ff" style="animation-delay:1s"/><circle class="o" cx="58" cy="162" r="7" fill="#5ee7ff" style="animation-delay:.6s"/><circle class="o" cx="96" cy="150" r="6" fill="#ffc94a" style="animation-delay:.3s"/><circle class="o" cx="142" cy="170" r="7" fill="#ff4fa3" style="animation-delay:.9s"/><circle class="o" cx="112" cy="186" r="6" fill="#ffc94a" style="animation-delay:.5s"/><circle class="o" cx="76" cy="188" r="6" fill="#ff4fa3" style="animation-delay:1.1s"/><circle class="o" cx="92" cy="60" r="3" fill="#ffc94a" style="animation-delay:.1s"/><circle class="o" cx="108" cy="64" r="3" fill="#ff4fa3" style="animation-delay:.7s"/><circle class="o" cx="84" cy="82" r="3" fill="#5ee7ff" style="animation-delay:.3s"/><circle class="o" cx="118" cy="86" r="3" fill="#ffc94a" style="animation-delay:1s"/><circle class="o" cx="80" cy="108" r="3" fill="#ff4fa3" style="animation-delay:.5s"/><circle class="o" cx="124" cy="108" r="3" fill="#5ee7ff" style="animation-delay:.2s"/><circle class="o" cx="66" cy="130" r="3" fill="#ffc94a" style="animation-delay:.9s"/><circle class="o" cx="136" cy="132" r="3" fill="#ff4fa3" style="animation-delay:.4s"/><circle class="o" cx="100" cy="130" r="3" fill="#ffc94a" style="animation-delay:.6s"/><circle class="o" cx="70" cy="172" r="3" fill="#5ee7ff" style="animation-delay:.8s"/><circle class="o" cx="130" cy="152" r="3" fill="#ffc94a" style="animation-delay:.15s"/><circle class="o" cx="48" cy="190" r="3" fill="#ff4fa3" style="animation-delay:1.2s"/><circle class="o" cx="152" cy="190" r="3" fill="#5ee7ff" style="animation-delay:.35s"/><circle class="o" cx="100" cy="172" r="3" fill="#ff4fa3" style="animation-delay:.55s"/></svg>
+  <button class="main lt" id="lt">💡 Apagar luces navideñas</button>
+  <p class="sub" id="cl">Faltan</p>
+  <div class="glass cdw"><div><b id="cd">0</b><span>días</span></div><div><b id="ch">0</b><span>horas</span></div><div><b id="cm">0</b><span>min</span></div><div><b id="cs">0</b><span>seg</span></div></div>
+  <div class="glass letter"><em>Para ti</em>Este año ya se está despidiendo y quise regalarte un pequeño rinconcito web. Ojalá diciembre te traiga risas, descanso y todo lo bonito que te mereces. Aquí hay unos juegos para que te diviertas. ¡Que empiece la fiesta! 🎄💛</div>
+  <div class="tiles">
+    <button data-go="luces"><i>💡</i>Luces navideñas</button>
+    <button data-go="pares"><i>🃏</i>Game</button>
+    <button data-go="bola"><i>🔮</i>Bola mágica</button>
+    <button data-go="quiz"><i>🎅</i>Test navideño</button>
+  </div>
+</section>
+
+<section class="sec" id="luces">
+  <h2>Luces navideñas</h2>
+  <p class="sub">Memoriza la secuencia. ¿Llegas al nivel 10? 🎄</p>
+  <div class="hud"><span>Nivel <b id="lvl">0</b></span><span>Récord <b id="rec">0</b></span></div>
+  <div class="panel"><div class="lg" id="lg"></div></div>
+  <div class="stt" id="st">Toca empezar</div>
+  <p class="nt" id="nt">Las luces se encienden en un orden. Tú las repites. Cada ronda se agrega una más 👀</p>
+  <button class="main" id="go">Empezar</button>
+</section>
+
+<section class="sec" id="pares">
+  <h2>Game 🃏</h2>
+  <p class="sub">Encuentra las 6 parejas con los menos intentos posibles 🃏</p>
+  <div class="hud"><span>Intentos <b id="pm">0</b></span><span>Mejor <b id="pb">-</b></span></div>
+  <div class="pg" id="pg"></div>
+  <p class="stt" id="pn"></p>
+  <button class="main" id="pr">Barajar de nuevo</button>
+</section>
+
+<section class="sec" id="bola">
+  <h2>Bola mágica 2027</h2>
+  <p class="sub">Piensa en tu año nuevo, toca la bola y descubre lo que viene 🔮</p>
+  <div id="orb">🔮</div>
+  <div id="ot">&nbsp;</div>
+  <button class="main" id="ob">Agitar la bola</button>
+</section>
+
+<section class="sec" id="quiz">
+  <h2>Test navideño 🎅</h2>
+  <p class="sub" id="qp">Descubre qué personaje navideño eres. 6 preguntas rápidas</p>
+  <div class="glass" id="qb"></div>
+</section>
+
+<button id="mb" aria-label="Música">🔇</button>
+<div class="ft"><span>🎄</span><span>🎁</span><span>⛄</span><span>🦌</span><span>🎁</span><span>🎄</span></div>
+<script>
+(function(){
+/* Creado por Luis Alvarez · Diciembre 2026 */
+var $=function(i){return document.getElementById(i);};
+try{console.log('%cHecho con cariño por Luis Alvarez 🎄','color:#ffc94a;font-size:14px;font-weight:bold');}catch(e){}
+var tabs=document.querySelectorAll('.nv button'),secs=document.querySelectorAll('.sec');
+function show(id){secs.forEach(function(s){s.classList.toggle('on',s.id===id);});tabs.forEach(function(b){b.classList.toggle('on',b.dataset.t===id);});window.scrollTo(0,0);}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);};});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go);};});
+function sh(a){return a.slice().sort(function(){return Math.random()-.5;});}
+
+/* cuenta regresiva */
+function cdf(){var n=new Date(),y=n.getFullYear(),t=new Date(y,11,25),l='para Navidad 🎄';if(n>t){t=new Date(y+1,0,1);l='para Año Nuevo 🎆';}
+ var s=Math.max(0,Math.floor((t-n)/1000));$('cd').textContent=Math.floor(s/86400);$('ch').textContent=Math.floor(s%86400/3600);$('cm').textContent=Math.floor(s%3600/60);$('cs').textContent=s%60;$('cl').textContent='Faltan '+l;}
+setInterval(cdf,1000);cdf();
+
+/* luces */
+var COLS=['#ff4fa3','#5ee7ff','#ffc94a','#9b7bff','#4ade80','#ff8a3d'],NOTES=[262,294,330,392,440,523];
+var seq=[],pos=0,busy=true,playing=false,won=false,best=0,bulbs=[],ac=null;
+try{best=parseInt(localStorage.getItem('luces-best'),10)||0;}catch(e){}
+$('rec').textContent=best;
+function tone(i,d){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=NOTES[i];g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d/1000);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d/1000+.05);}catch(e){}}
+function light(i,ms){bulbs[i].classList.add('on');tone(i,ms);setTimeout(function(){bulbs[i].classList.remove('on');},ms);}
+for(var i=0;i<6;i++){(function(i){var b=document.createElement('button');b.className='b';b.style.setProperty('--c',COLS[i]);b.setAttribute('aria-label','Luz '+(i+1));b.addEventListener('pointerdown',function(e){e.preventDefault();press(i);});$('lg').appendChild(b);bulbs.push(b);})(i);}
+function playSeq(){busy=true;$('st').textContent='Mira bien 👀';var gap=Math.max(300,720-seq.length*32);seq.forEach(function(v,k){setTimeout(function(){light(v,Math.round(gap*.65));},k*gap+300);});setTimeout(function(){busy=false;pos=0;$('st').textContent='Tu turno ✨';},seq.length*gap+450);}
+function nextL(){seq.push(Math.floor(Math.random()*6));$('lvl').textContent=seq.length;playSeq();}
+function press(i){
+  if(busy||!playing)return;light(i,220);
+  if(i!==seq[pos]){fail();return;}
+  pos++;
+  if(pos===seq.length){busy=true;var l=seq.length;
+    if(l>best){best=l;$('rec').textContent=best;try{localStorage.setItem('luces-best',String(best));}catch(e){}}
+    if(l===10&&!won){won=true;$('st').textContent='¡Nivel 10! 🎉';$('nt').textContent='Lo lograste, Isaurita. Eres una crack 💛 Sigue por tu récord...';}else{$('st').textContent='¡Bien! 🌟';}
+    setTimeout(nextL,won&&l===10?2200:900);}
+}
+function fail(){playing=false;busy=true;$('lg').classList.add('shake');setTimeout(function(){$('lg').classList.remove('shake');},420);tone(0,500);var l=seq.length-1;
+  $('st').textContent='Ay, esa no era 😅';$('nt').textContent=l>=10?'Nivel '+l+'. Qué memoria, eres una máquina 🔥':(l>=6?'Nivel '+l+'. ¡Casi llegas al 10! 😤':'Nivel '+l+'. Las luces son traviesas, inténtalo de nuevo 😂');
+  $('go').textContent='Otra vez';$('go').style.display='';}
+$('go').onclick=function(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();}catch(e){}seq=[];pos=0;won=false;playing=true;$('go').style.display='none';$('nt').textContent='Repite el orden exacto de las luces.';nextL();};
+
+/* parejas */
+var E=['🎁','🎄','⭐','🦌','🍪','🔔'],pa=null,pl=false,mv=0,mt=0,pb=0;
+try{pb=parseInt(localStorage.getItem('par-best'),10)||0;}catch(e){}
+if(pb)$('pb').textContent=pb;
+function pinit(){pa=null;pl=false;mv=0;mt=0;$('pm').textContent=0;$('pn').textContent='';$('pg').innerHTML='';
+  sh(E.concat(E)).forEach(function(e){var b=document.createElement('button');b.className='cd';b.dataset.e=e;b.innerHTML='<i>❓</i><u>'+e+'</u>';b.onclick=function(){pick(b);};$('pg').appendChild(b);});}
+function pick(b){if(pl||b.classList.contains('f'))return;b.classList.add('f');if(!pa){pa=b;return;}
+  mv++;$('pm').textContent=mv;
+  if(pa.dataset.e===b.dataset.e){mt++;pa.classList.add('ok');b.classList.add('ok');pa=null;if(mt===6)pwin();}
+  else{pl=true;var x=pa;pa=null;setTimeout(function(){x.classList.remove('f');b.classList.remove('f');pl=false;},800);}}
+function pwin(){if(!pb||mv<pb){pb=mv;$('pb').textContent=pb;try{localStorage.setItem('par-best',String(pb));}catch(e){}}
+  $('pn').textContent=(mv<=8?'¡Memoria de elefante! 🐘':(mv<=12?'¡Muy bien, Isaurita! 🌟':'¡Lo lograste! 🎉'))+' ('+mv+' intentos)';}
+$('pr').onclick=pinit;pinit();
+
+/* bola mágica */
+var P=['2027 va a ser tu año. Prepárate para brillar ✨','Una buena noticia llega antes de lo que crees 📩','Vas a reírte hasta llorar con alguien especial 😂','Un sueño que tenías guardado se va a mover 🚀','Vienen días tranquilos y mucho descanso 🌴','Alguien te va a sorprender con un detalle lindo 🎁','Tu esfuerzo de este año va a dar frutos 🌱','Te espera un viaje o paseo inolvidable 🗺️','Más amor del bueno, del que se siente 💛','Tu mejor versión está llegando. Confía 🔥'];
+$('ob').onclick=function(){var o=$('orb'),t=$('ot');o.classList.remove('sk');void o.offsetWidth;o.classList.add('sk');t.style.opacity=0;setTimeout(function(){t.textContent=P[Math.floor(Math.random()*P.length)];t.style.opacity=1;},700);};
+
+/* test */
+var Q=[['¿Tu plan perfecto de diciembre?',['Organizar la cena para todos','Salir de paseo con mis amigos','Bromas y juegos sin parar','Película y cobija en casa']],
+['¿Qué regalo te encanta dar?',['Algo muy bien pensado','Un plan para hacer juntos','Algo gracioso e inesperado','Un detalle hecho con cariño']],
+['En la fiesta tú eres...',['La que organiza todo','La que no para de bailar','La que cuenta chistes','La que conversa tranquila']],
+['Tu lema para 2027',['Voy a lograr mis metas','Sigo adelante sin parar','Más diversión siempre','Más paz y buenas vibras']],
+['¿Qué comida de diciembre no puede faltar?',['Un banquete enorme que yo preparo','Lo que haya, pero con música','Postres y dulces para todos','Algo calentito y reconfortante']],
+['¿Cómo te despiertas el 25?',['Con todo listo para los demás','Lista para la aventura del día','Haciendo bromas desde temprano','Disfrutando la calma en la cama']]];
+var R=[['🎅','Santa Claus','Generosa y líder nata. Siempre tienes un detalle para los demás y haces que todo salga bien.'],['🦌','Reno de Santa','Incansable y leal. Siempre sigues adelante y llevas a todos contigo.'],['🧝','Duende travieso','Creativa y divertida. Sin ti la fiesta no tendría chispa.'],['⛄','Muñeco de nieve','Tranquila y encantadora. Con tu calma todo se siente mejor.']];
+var qi=0,sc=[0,0,0,0];
+function qshow(){var b=$('qb');
+  if(qi>=Q.length){var m=sc.indexOf(Math.max.apply(null,sc)),r=R[m];$('qp').textContent='Tu resultado';b.innerHTML='<div class="big">'+r[0]+'</div><h2>'+r[1]+'</h2><p class="sub">'+r[2]+'</p><button class="main" id="qr">Repetir test</button>';$('qr').onclick=function(){qi=0;sc=[0,0,0,0];qshow();};return;}
+  $('qp').textContent='Pregunta '+(qi+1)+' de '+Q.length;
+  b.innerHTML='<h2 style="font-size:1.25rem;color:#fff8ee">'+Q[qi][0]+'</h2>';
+  sh([0,1,2,3]).forEach(function(k){var o=document.createElement('button');o.className='opt';o.textContent=Q[qi][1][k];o.onclick=function(){sc[k]++;qi++;qshow();};b.appendChild(o);});}
+qshow();
+
+
+
+$('lt').onclick=function(){var off=document.body.classList.toggle('lo');this.textContent=off?'🎄 Prender luces navideñas':'💡 Apagar luces navideñas';};
+/* música */
+var NF={C4:262,D4:294,E4:330,F4:349,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784},mc=null,mm=null,mon=false,mt=0,mi=0,mUser=false;
+var SG=[{o:1,b:.55,s:'G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3'},
+{o:2,b:.38,s:'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4'}];
+function mInit(){if(mc)return;mc=new (window.AudioContext||window.webkitAudioContext)();mm=mc.createGain();mm.gain.value=.07;var dl=mc.createDelay(),fb=mc.createGain();dl.delayTime.value=.32;fb.gain.value=.3;mm.connect(mc.destination);mm.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(mc.destination);}
+function mn(f,t,d){var o=mc.createOscillator(),g=mc.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+.6);o.connect(g);g.connect(mm);o.start(t);o.stop(t+d+.7);}
+function msch(){if(!mon||!mc)return;while(mt<mc.currentTime+3){var s=SG[mi%SG.length];s.s.split(' ').forEach(function(n){var p=n.split(':'),d=parseFloat(p[1])*s.b;mn(NF[p[0]]*s.o,mt,d);mt+=d;});mt+=s.b*3;mi++;}}
+function mset(v){var b=$('mb');b.textContent=v?'🎵':'🔇';b.classList.toggle('on',v);}
+function mplay(){try{mInit();mc.resume();mon=true;if(mt<mc.currentTime+.1)mt=mc.currentTime+.2;msch();mset(true);}catch(e){}}
+function mstop(){mon=false;try{if(mc)mc.suspend();}catch(e){}mset(false);}
+$('mb').addEventListener('pointerdown',function(e){e.stopPropagation();});
+$('mb').onclick=function(){mUser=true;if(mon)mstop();else mplay();};
+document.addEventListener('pointerdown',function f(){document.removeEventListener('pointerdown',f);if(!mUser&&!mon)mplay();});
+setInterval(msch,1000);
+/* nieve */
+var cv=$('snow'),x=cv.getContext('2d'),fl=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;}rs();addEventListener('resize',rs);
+for(var k=0;k<60;k++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,v:.02+Math.random()*.05});
+(function sn(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#fff';for(var j=0;j<fl.length;j++){var f=fl[j];f.y+=f.v/60;if(f.y>1){f.y=0;f.x=Math.random();}x.globalAlpha=.5;x.beginPath();x.arc(f.x*cv.width,f.y*cv.height,f.r,0,6.3);x.fill();}requestAnimationFrame(sn);})();
+})();
+</script>
+</body>
+</html>
