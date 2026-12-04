@@ -275,5 +275,142 @@ for(var k=0;k<60;k++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2+
 (function sn(){x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#fff';for(var j=0;j<fl.length;j++){var f=fl[j];f.y+=f.v/60;if(f.y>1){f.y=0;f.x=Math.random();}x.globalAlpha=.5;x.beginPath();x.arc(f.x*cv.width,f.y*cv.height,f.r,0,6.3);x.fill();}requestAnimationFrame(sn);})();
 })();
 </script>
+
+<style>
+.eclipse-scene {
+    position: relative;
+    isolation: isolate;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 25px;
+    margin: 20px 0;
+    background: radial-gradient(
+        ellipse at center,
+        #161326,
+        #030309 80%
+    );
+    box-shadow: 0 0 40px #0009;
+}
+
+.eclipse-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, white 1px, transparent 1.5px),
+        radial-gradient(circle, #b9cfff 1px, transparent 2px);
+    background-size: 43px 57px, 73px 61px;
+    background-position: 8px 13px, 26px 32px;
+    opacity: .6;
+}
+
+.eclipse-sun {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 140px;
+    height: 140px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fffde2,
+        #ffce62 55%,
+        #ff8c19 85%,
+        #ff4500
+    );
+    box-shadow:
+        0 0 15px #fff5c4,
+        0 0 35px 12px #ffae42,
+        0 0 80px 20px #ff660088;
+    animation: coronaSolar 20s infinite;
+}
+
+.eclipse-moon {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 138px;
+    height: 138px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #14141b,
+        #010103 75%
+    );
+    animation: movimientoLunar 20s ease-in-out infinite;
+}
+
+.eclipse-text {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    color: #ffe2a6;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-align: center;
+    text-shadow: 0 0 15px orange;
+}
+
+@keyframes movimientoLunar {
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+    25% {
+        transform: translate(90%, -50%);
+    }
+    50% {
+        transform: translate(-190%, -50%);
+    }
+    75%, 95% {
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes coronaSolar {
+    0%, 75%, 100% {
+        box-shadow:
+            0 0 8px 3px #ffffff,
+            0 0 20px 8px #ffce62,
+            0 0 50px 15px #ff660088;
+    }
+    25%, 50% {
+        box-shadow:
+            0 0 25px 8px #fff5c4,
+            0 0 60px 15px #ffae42,
+            0 0 100px 25px #ff660088;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eclipse-sun, .eclipse-moon {
+        animation: none;
+    }
+    .eclipse-moon {
+        transform: translate(-50%, -50%);
+    }
+}
+</style>
+
+<script>
+(function () {
+    const eclipse = document.createElement("div");
+
+    eclipse.className = "eclipse-scene";
+
+    eclipse.innerHTML = `
+        <div class="eclipse-stars"></div>
+        <div class="eclipse-sun"></div>
+        <div class="eclipse-moon"></div>
+        <div class="eclipse-text">ECLIPSE SOLAR</div>
+    `;
+
+    const nombre = document.querySelector("#home .name");
+
+    if (nombre && !document.querySelector(".eclipse-scene")) {
+        nombre.insertAdjacentElement("afterend", eclipse);
+    }
+})();
+</script>
+
 </body>
 </html>
