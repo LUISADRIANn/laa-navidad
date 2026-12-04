@@ -391,26 +391,7 @@ for(var k=0;k<60;k++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2+
 }
 </style>
 
-<script>
-(function () {
-    const eclipse = document.createElement("div");
 
-    eclipse.className = "eclipse-scene";
-
-    eclipse.innerHTML = `
-        <div class="eclipse-stars"></div>
-        <div class="eclipse-sun"></div>
-        <div class="eclipse-moon"></div>
-        <div class="eclipse-text">ECLIPSE SOLAR</div>
-    `;
-
-    const nombre = document.querySelector("#home .name");
-
-    if (nombre && !document.querySelector(".eclipse-scene")) {
-        nombre.insertAdjacentElement("afterend", eclipse);
-    }
-})();
-</script>
 
 </body>
 </html>
