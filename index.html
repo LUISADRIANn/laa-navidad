@@ -1,270 +1,264 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b17">
-<title>Merry Christmas, Isaura</title>
-<style>
-  :root {
-    color-scheme: dark;
-    font-family: Georgia, "Times New Roman", serif;
-    background: #071b17;
-    color: #fff7e5;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse at 50% 22%, #245144 0%, transparent 48%),
-      radial-gradient(ellipse at 50% 110%, #203e2f 0%, transparent 54%),
-      linear-gradient(155deg, #081c19, #071310 78%);
-  }
-  .frame {
-    position: fixed;
-    inset: 16px;
-    border: 1px solid #d6b87555;
-    border-radius: 18px;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .frame::before, .frame::after {
-    content: "✦";
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #e5ca94;
-    background: #102a23;
-    padding: 0 12px;
-    font-size: 17px;
-    line-height: 1;
-  }
-  .frame::before { top: -9px; }
-  .frame::after { bottom: -9px; }
-  .garland {
-    position: absolute;
-    top: 24px;
-    left: 4%;
-    width: 92%;
-    height: 58px;
-    pointer-events: none;
-    z-index: 4;
-  }
-  .garland::before {
-    content: "";
-    position: absolute;
-    top: -35px;
-    width: 100%;
-    height: 72px;
-    border-bottom: 1.5px solid #819479aa;
-    border-radius: 0 0 50% 50%;
-  }
-  .bulb {
-    position: absolute;
-    top: var(--y);
-    left: var(--x);
-    width: 7px;
-    height: 12px;
-    border-radius: 30% 30% 55% 55%;
-    transform: rotate(var(--tilt));
-    color: var(--color);
-    background: currentColor;
-    box-shadow: 0 0 9px 2px currentColor, 0 0 22px currentColor;
-    animation: twinkle var(--duration) ease-in-out infinite alternate;
-    animation-delay: var(--delay);
-  }
-  @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
-  .snow {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .flake {
-    position: absolute;
-    top: -20px;
-    left: var(--x);
-    width: var(--size);
-    height: var(--size);
-    border-radius: 50%;
-    background: #fffdf0;
-    opacity: var(--opacity);
-    box-shadow: 0 0 5px #ffffff44;
-    animation: snowfall var(--duration) linear infinite;
-    animation-delay: var(--delay);
-  }
-  @keyframes snowfall {
-    to { transform: translate(var(--drift), calc(100svh + 50px)); }
-  }
-  .stage {
-    position: fixed;
-    inset: 85px 22px 35px;
-    overflow: hidden;
-    z-index: 2;
-    mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
-    -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
-  }
-  .message {
-    position: absolute;
-    width: min(100%, 660px);
-    top: 0;
-    left: 50%;
-    text-align: center;
-    padding: 15px clamp(8px, 3vw, 24px) 30px;
-    transform: translate(-50%, var(--start, 100vh));
-    will-change: transform;
-  }
-  .message p {
-    font-size: clamp(19px, 3.3vw, 30px);
-    line-height: 1.65;
-    margin: 0 0 46px;
-    text-wrap: pretty;
-    text-shadow: 0 2px 14px #0008;
-    font-weight: 400;
-  }
-  .message .name {
-    color: #eed4a0;
-    font-size: clamp(28px, 5vw, 44px);
-    letter-spacing: .04em;
-    margin-bottom: 32px;
-  }
-  .message .closing {
-    color: #eed4a0;
-    font-style: italic;
-    margin-bottom: 55px;
-  }
-  .greeting { padding: 22px 0 12px; }
-  .ornament {
-    color: #e0c089;
-    font-size: 28px;
-    margin-bottom: 18px;
-    letter-spacing: .35em;
-    padding-left: .35em;
-  }
-  h1 {
-    font-size: clamp(39px, 8vw, 78px);
-    font-weight: 400;
-    color: #f5d89a;
-    text-shadow: 0 0 25px #f7c66c45;
-    line-height: 1.05;
-    margin: 0;
-    letter-spacing: -.045em;
-  }
-  .rule {
-    width: 100px;
-    height: 1px;
-    margin: 26px auto 0;
-    background: linear-gradient(90deg, transparent, #e8c993, transparent);
-  }
-  .replay {
-    position: fixed;
-    bottom: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    border: 1px solid #dfc18466;
-    background: #132f28dd;
-    color: #f2dcaf;
-    border-radius: 100px;
-    font: 13px system-ui, sans-serif;
-    padding: 10px 19px;
-    letter-spacing: .04em;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .8s;
-  }
-  .replay.visible { opacity: 1; pointer-events: auto; }
-  .replay:focus-visible { outline: 2px solid #eed29a; outline-offset: 4px; }
-  @media (max-width: 500px) {
-    .frame { inset: 10px; }
-    .stage { inset: 72px 16px 35px; }
-    .message p { margin-bottom: 35px; }
-    .message .closing { margin-bottom: 38px; }
-    .garland { top: 17px; }
-    .replay { bottom: 27px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    body { overflow-y: auto; }
-    .snow, .garland { animation: none; }
-    .flake, .bulb { animation: none; }
-    .stage { position: relative; inset: auto; mask-image: none; -webkit-mask-image: none; overflow: visible; padding: 100px 24px 75px; }
-    .message { position: static; transform: none !important; width: min(100%, 660px); margin: 0 auto; }
-    .replay { display: none; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merry Christmas, Isaura</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(
+                ellipse at top,
+                #245144,
+                #071b17 60%,
+                #030c09
+            );
+            color: #fff7e5;
+            font-family: Georgia, serif;
+        }
+
+        /* Marco dorado */
+
+        .marco {
+            position: fixed;
+            inset: 15px;
+            border: 1px solid #d6b875;
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        /* Nieve animada */
+
+        .nieve {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+
+            background-image:
+                radial-gradient(3px 3px at 20px 30px, white, transparent),
+                radial-gradient(2px 2px at 80px 70px, white, transparent),
+                radial-gradient(2px 2px at 120px 100px, #fff5d6, transparent);
+
+            background-size:
+                150px 180px,
+                200px 220px,
+                250px 300px;
+
+            animation: nevar 16s linear infinite;
+            opacity: 0.65;
+        }
+
+        @keyframes nevar {
+            from {
+                background-position: 0 0, 0 0, 0 0;
+            }
+
+            to {
+                background-position: 30px 540px,
+                                     -30px 660px,
+                                     20px 900px;
+            }
+        }
+
+        /* Luces navideñas */
+
+        .luces {
+            position: fixed;
+            top: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .luces span {
+            width: 9px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ffdb91;
+            box-shadow: 0 0 15px #ffdb91;
+            animation: brillar 2s infinite alternate;
+        }
+
+        .luces span:nth-child(3n) {
+            background: #ff7777;
+            box-shadow: 0 0 15px #ff7777;
+            animation-delay: 0.6s;
+        }
+
+        .luces span:nth-child(2n) {
+            background: #9affae;
+            box-shadow: 0 0 15px #9affae;
+            animation-delay: 1s;
+        }
+
+        @keyframes brillar {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        /* Mensaje cinematográfico */
+
+        .escenario {
+            position: fixed;
+            inset: 80px 25px 35px;
+            overflow: hidden;
+        }
+
+        .mensaje {
+            position: absolute;
+            left: 50%;
+            width: min(100%, 650px);
+            text-align: center;
+            padding: 20px;
+            animation: subir 42s linear forwards;
+        }
+
+        @keyframes subir {
+            from {
+                transform: translate(-50%, 55vh);
+            }
+
+            to {
+                transform: translate(
+                    -50%,
+                    calc(50vh - 100% + 25px)
+                );
+            }
+        }
+
+        .nombre {
+            font-size: 40px;
+            color: #f4d596;
+            margin-bottom: 35px;
+        }
+
+        p {
+            font-size: clamp(20px, 4vw, 28px);
+            line-height: 1.7;
+            margin-bottom: 45px;
+            text-shadow: 0 0 15px #000;
+        }
+
+        .reflexion {
+            color: #efd39f;
+            font-style: italic;
+        }
+
+        .estrella {
+            color: #ffdb91;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 75px);
+            color: #f5d89a;
+            font-weight: normal;
+            text-shadow: 0 0 25px #ffce7780;
+            margin-bottom: 35px;
+        }
+
+        @media (max-width: 500px) {
+            .mensaje {
+                animation-duration: 48s;
+                padding: 10px;
+            }
+
+            p {
+                margin-bottom: 35px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                overflow: auto;
+            }
+
+            .escenario {
+                position: relative;
+                inset: auto;
+                padding: 90px 25px;
+            }
+
+            .mensaje {
+                position: static;
+                margin: auto;
+                animation: none;
+            }
+
+            .nieve,
+            .luces span {
+                animation: none;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <div class="frame" aria-hidden="true"></div>
-  <div class="garland" id="garland" aria-hidden="true"></div>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <main class="stage" id="stage">
-    <article class="message" id="message">
-      <p class="name">Isaura,</p>
-      <p>Hay algo curioso en la vida: lo que más ilumina nuestros días casi nunca es aquello que estábamos buscando.</p>
-      <p>A veces, basta una conversación, una sonrisa o un pequeño gesto para que un día cualquiera se vuelva especial. Ojalá nunca pierdas la capacidad de encontrar magia en esas pequeñas cosas.</p>
-      <p class="closing">Hay estrellas que brillan sin saber a quién iluminan.</p>
-      <div class="greeting" id="greeting">
-        <div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
-        <h1>Merry Christmas.</h1>
-        <div class="rule" aria-hidden="true"></div>
-      </div>
-    </article>
-  </main>
-  <button class="replay" id="replay" type="button" tabindex="-1">Ver de nuevo</button>
-<script>
-  const snow = document.getElementById('snow');
-  const garland = document.getElementById('garland');
-  const stage = document.getElementById('stage');
-  const message = document.getElementById('message');
-  const greeting = document.getElementById('greeting');
-  const replay = document.getElementById('replay');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#f5d28a', '#ff9d78', '#b8f1be', '#e6d2ac'];
-  for (let i = 0; i < 23; i++) {
-    const bulb = document.createElement('span');
-    const x = (i + 0.5) / 23;
-    bulb.className = 'bulb';
-    bulb.style.cssText = `--x:${x * 100}%;--y:${5 + Math.sin(x * Math.PI) * 30}px;--tilt:${(0.5 - x) * 40}deg;--color:${colors[i % colors.length]};--duration:${1.8 + Math.random() * 2}s;--delay:${-Math.random() * 4}s`;
-    garland.append(bulb);
-  }
-  for (let i = 0; i < 55; i++) {
-    const flake = document.createElement('span');
-    flake.className = 'flake';
-    flake.style.cssText = `--x:${Math.random() * 100}%;--size:${1 + Math.random() * 3}px;--opacity:${0.2 + Math.random() * 0.6};--duration:${9 + Math.random() * 15}s;--delay:${-Math.random() * 24}s;--drift:${(Math.random() - 0.5) * 130}px`;
-    snow.append(flake);
-  }
-  let animation;
-  function play() {
-    if (animation) animation.cancel();
-    replay.classList.remove('visible');
-    replay.tabIndex = -1;
-    if (reduced.matches) return;
-    const from = stage.clientHeight + 25;
-    const to = stage.clientHeight / 2 - greeting.offsetTop - greeting.offsetHeight / 2;
-    const duration = Math.max(33000, (from - to) / 31 * 1000);
-    animation = message.animate([
-      { transform: `translate(-50%, ${from}px)` },
-      { transform: `translate(-50%, ${to}px)` }
-    ], { duration, delay: 850, fill: 'both', easing: 'linear' });
-    animation.onfinish = () => {
-      replay.classList.add('visible');
-      replay.tabIndex = 0;
-    };
-  }
-  replay.addEventListener('click', play);
-  reduced.addEventListener('change', play);
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(play, 250);
-  });
-  window.addEventListener('load', play);
-</script>
+
+    <div class="nieve"></div>
+    <div class="marco"></div>
+
+    <div class="luces">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <main class="escenario">
+
+        <div class="mensaje">
+
+            <div class="nombre">Isaura,</div>
+
+            <p>
+                Esta Navidad, deseo que nunca te falten
+                motivos para sonreír, sueños por cumplir
+                y pequeños momentos que te recuerden
+                lo hermosa que puede ser la vida.
+            </p>
+
+            <p>
+                Que, entre tantas luces y estrellas,
+                nunca olvides que tú también puedes
+                iluminar los días de alguien
+                sin siquiera darte cuenta.
+            </p>
+
+            <p class="reflexion">
+                Porque los regalos más especiales
+                no siempre están debajo del árbol;
+                a veces llegan disfrazados
+                de simples coincidencias.
+            </p>
+
+            <div class="estrella">✧ ✦ ✧</div>
+
+            <h1>Merry Christmas.</h1>
+
+        </div>
+
+    </main>
+
 </body>
+
 </html>
